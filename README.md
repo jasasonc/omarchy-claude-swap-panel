@@ -21,6 +21,8 @@ The plugin is a copy of the Omarchy Agents panel (`omarchy.agents`) with these c
 
 ## Requirements
 
+The plugin works after the standard install, as the Agents panel for the Claude account that Claude Code uses now. The account tabs and the switch need claude-swap and its accounts. You must set them up yourself, because a store plugin must not install software. If claude-swap is not installed, the Claude tab shows the install command. If claude-swap has no accounts, the Claude tab shows the Add button. See [Add accounts](#add-accounts).
+
 - Omarchy 4.
 - Claude Code.
 - claude-swap. The plugin does not install it. To install it, run:
@@ -78,7 +80,7 @@ o.bind("SUPER + CTRL + U", "Claude usage", "omarchy-shell omarchy.agents toggle"
 | `r` or `Enter` | Refresh the numbers |
 | `Esc` | Close the panel |
 
-After the first `s`, the switch waits 3 seconds for the second `s`. If you change the tab or close the panel, the switch stops. With a mouse, click the switch button one time.
+After the first `s`, the switch waits 3 seconds for the second `s`. Release `s` before the second push. If you hold `s` down, the key repeat does not switch. If you change the tab or close the panel, the switch stops. With a mouse, click the switch button one time.
 
 After a switch, a notification shows the result. Open Claude Code sessions use the new account from their next message.
 

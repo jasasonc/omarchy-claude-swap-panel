@@ -80,6 +80,10 @@ Panel {
 
   property bool switchArmed: false
   property bool switchRunning: false
+  // True after a real release of `s` while the switch is armed. Key repeat
+  // sends more presses while the key is held, so a second press counts
+  // only after a release that is not a repeat.
+  property bool switchKeyReleased: false
 
   function canSwitch(p) {
     return !!p && Number(p.cswapNumber || 0) > 0 && !p.cswapActive
@@ -92,13 +96,17 @@ Panel {
     return "Switch Claude Code to " + name
   }
 
-  // The `s` key: the first press arms, the second press switches.
+  // The `s` key: the first press arms, the second press switches. The
+  // second press must come after the key was released, so a held key never
+  // confirms a switch.
   function pressSwitch() {
     if (!canSwitch(root.provider) || root.switchRunning) return
     if (!root.switchArmed) {
+      root.switchKeyReleased = false
       root.switchArmed = true
       return
     }
+    if (!root.switchKeyReleased) return
     startSwitch()
   }
 
@@ -517,6 +525,12 @@ Panel {
         if (dy !== 0)
           panelFlick.contentY = root.clamp(panelFlick.contentY + dy * Style.space(56), 0,
                                            Math.max(0, panelFlick.contentHeight - panelFlick.height))
+      }
+      // PanelKeyCatcher handles presses only, so releases arrive here. Key
+      // repeat also sends releases, with isAutoRepeat set: they do not count.
+      Keys.onReleased: function(event) {
+        if (event.key === Qt.Key_S && !event.isAutoRepeat && root.switchArmed)
+          root.switchKeyReleased = true
       }
       onActivateRequested: root.refreshNow()
       onCloseRequested: root.close()
